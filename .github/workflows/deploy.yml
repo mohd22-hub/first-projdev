@@ -12,7 +12,25 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: bring code
+      uses: actions/checkout@v4
+
+      - name: run docker and test
+        run: |
+          docker compose up -d --build
+          sleep 5
+          docker compose ps
+          curl -f http://localhost:8080 || exit 1
+          echo "docker ok"
+
+      -name: docker off
+       run: docker compose down
+
   deploy:
+    needs: build-and-test
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
