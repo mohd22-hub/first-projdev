@@ -26,8 +26,8 @@ jobs:
           curl -f http://localhost:8080 || exit 1
           echo "docker ok"
 
-      -name: docker off
-       run: docker compose down
+      - name: docker off
+        run: docker compose down
 
   deploy:
     needs: build-and-test
