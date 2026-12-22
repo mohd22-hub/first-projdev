@@ -105,31 +105,34 @@
                                                                                                 const SUPABASE_KEY = 'sb_publishable_i3HhSdFot2Ud-farNZRrxg_FAxRp3a7';
                                                                                                   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
                                                                                                   
-                                                                                                    const form = document.getElementById('contactForm');
-                                                                                                      if (form) {
-                                                                                                          form.addEventListener('submit', async (e) => {
-                                                                                                                e.preventDefault();
-                                                                                                                      const name = document.getElementById('name').value;
-                                                                                                                            const email = document.getElementById('email').value;
-                                                                                                                                  const phoneEl = document.getElementById('phone');
-                                                                                                                                        const phone = phoneEl ? phoneEl.value : '';
-                                                                                                                                              const message = document.getElementById('message').value;
-                                                                                                                                                    const result = document.getElementById('result');
-                                                                                                                                                    
-                                                                                                                                                          const { error } = await supabaseClient
-                                                                                                                                                                  .from('messages')
-                                                                                                                                                                          .insert([{ name, email, phone, message }]);
-                                                                                                                                                                          
-                                                                                                                                                                                if (error) {
-                                                                                                                                                                                        if (result) result.textContent = 'فيه خطأ: ' + error.message;
-                                                                                                                                                                                                else alert('فيه خطأ: ' + error.message);
-                                                                                                                                                                                                      } else {
-                                                                                                                                                                                                              if (result) result.textContent = 'تم ارسال رسالتك بنجاح! ✅';
-                                                                                                                                                                                                                      else alert('تم ارسال رسالتك بنجاح! ✅');
-                                                                                                                                                                                                                              form.reset();
-                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                        });
-                                                                                                                                                                                                                                          }
-                                                                                                                                                                                                                                          </script>-->        
+                                                                                        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+                                                                                        <script>
+                                                                                          const SUPABASE_URL = 'https://xijprxvevvdzesvuxgov.supabase.co';
+                                                                                            const SUPABASE_KEY = 'sb_publishable_i3HhSdFot2Ud-farNZRrxg_FAxRp3a7';
+                                                                                              const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+                                                                                                const form = document.getElementById('contactForm');
+                                                                                                  form.addEventListener('submit', async (e) => {
+                                                                                                      e.preventDefault();
+                                                                                                          const name = document.getElementById('name').value;
+                                                                                                              const phone = document.getElementById('phone').value;
+                                                                                                                  const message = document.getElementById('message').value;
+                                                                                                                      const result = document.getElementById('formResult');
+
+                                                                                                                          result.textContent = 'جاري الارسال...';
+
+                                                                                                                              const { error } = await supabaseClient
+                                                                                                                                    .from('messages')
+                                                                                                                                          .insert([{ name, phone, message }]);
+
+                                                                                                                                              if (error) {
+                                                                                                                                                    result.textContent = 'فيه خطأ: ' + error.message;
+                                                                                                                                                        } else {
+                                                                                                                                                              result.textContent = 'تم ارسال رسالتك بنجاح! ✅';
+                                                                                                                                                                    form.reset();
+                                                                                                                                                                        }
+                                                                                                                                                                          });
+                                                                                                                                                                          </script>
+                                                                                        </script>-->        
                                                                                                   </body>
 </html>
