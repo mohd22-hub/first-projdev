@@ -79,6 +79,29 @@
     color: #ddd6fe;
     font-size: 15px;
   }
+  .service-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 11px 20px;
+    border: 1px solid rgba(233, 213, 255, 0.35);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c084fc, #7c3aed);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 8px 22px rgba(168, 85, 247, 0.38);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .service-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(168, 85, 247, 0.52);
+  }
+  .service-button:focus-visible {
+    outline: 3px solid #ede9fe;
+    outline-offset: 3px;
+  }
   @media (max-width: 760px) {
     .services-grid { grid-template-columns: 1fr; }
   }
@@ -114,16 +137,19 @@
       <div class="service-icon">🎨</div>
       <h3>تصميم المواقع</h3>
       <p>تصاميم عصرية وأنيقة متوافقة مع جميع الشاشات وبهوية تناسب علامتك.</p>
+      <a class="service-button" href="#contact">اطلب الخدمة</a>
     </article>
     <article class="service-card">
       <div class="service-icon">💻</div>
       <h3>تطوير الواجهات</h3>
       <p>تحويل الأفكار إلى مواقع تفاعلية وسريعة باستخدام HTML وCSS وJavaScript.</p>
+      <a class="service-button" href="#contact">اطلب الخدمة</a>
     </article>
     <article class="service-card">
       <div class="service-icon">🚀</div>
       <h3>النشر والاستضافة</h3>
       <p>رفع موقعك ونشره باحتراف عبر GitHub Pages وربطه بضوابط النشر.</p>
+      <a class="service-button" href="#contact">اطلب الخدمة</a>
     </article>
   </div>
 </section>
