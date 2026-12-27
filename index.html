@@ -126,6 +126,51 @@
     outline: 3px solid #dcfce7;
     outline-offset: 3px;
   }
+  .auth-section form { margin-top: 15px; }
+  .auth-section input,
+  .contact textarea,
+  .contact input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .auth-section button,
+  .contact button {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .auth-tabs { display: flex; gap: 10px; margin-top: 15px; }
+  .auth-tabs button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+  }
+  .auth-tabs button[aria-selected="true"] { background: #dcfce7; border-color: #22c55e; }
+  .auth-message { min-height: 24px; margin-top: 10px; text-align: center; }
+  .account-name { font-weight: bold; color: #bbf7d0; }
+  .sign-out-button {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+  }
   @media (max-width: 760px) {
     .services-grid { grid-template-columns: 1fr; }
   }
@@ -137,6 +182,9 @@
   <h1>مرحبا، انا Moh Bin Talib 👋</h1>
   <p>first page in project - first page vscode from github</p>
   <p>هذي أول صفحة سويتها، والحين قاعد اطورها</p>
+  <p id="accountGreeting" aria-live="polite">أنت تتصفح كزائر</p>
+  <button id="signOutButton" class="sign-out-button" type="button" hidden>تسجيل الخروج</button>
+  <a href="#account">تسجيل الدخول / حساب جديد</a>
   <a href="#contact">تواصل معي</a>
 </header>
 
@@ -192,6 +240,26 @@
   </div>
 </section>
 
+<section class="auth-section" id="account">
+  <h2>حسابك</h2>
+  <div class="auth-tabs" role="tablist" aria-label="تسجيل الدخول أو إنشاء حساب">
+    <button id="loginTab" type="button" role="tab" aria-controls="loginForm" aria-selected="true">تسجيل الدخول</button>
+    <button id="signupTab" type="button" role="tab" aria-controls="signupForm" aria-selected="false">حساب جديد</button>
+  </div>
+  <form id="loginForm" role="tabpanel" aria-labelledby="loginTab">
+    <input id="loginEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+    <input id="loginPassword" type="password" placeholder="كلمة السر" autocomplete="current-password" required>
+    <button type="submit">دخول</button>
+  </form>
+  <form id="signupForm" role="tabpanel" aria-labelledby="signupTab" hidden>
+    <input id="signupName" type="text" placeholder="اسمك" autocomplete="name" required>
+    <input id="signupEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+    <input id="signupPassword" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" autocomplete="new-password" minlength="6" required>
+    <button type="submit">إنشاء حساب</button>
+  </form>
+  <p id="authResult" class="auth-message" role="status" aria-live="polite"></p>
+</section>
+
 <section id="contact">
   <h2>تواصل معي</h2>
   <div class="contact">
@@ -200,13 +268,13 @@
   </div>
   <p style="margin-top:15px; font-size:14px; color:#64748b;">اذا تبي تعدل الايميل او رقم الواتساب، قل لي واضيفه لك هنا.</p>
   <h3 style="margin-top: 20px;">ارسل لي رسالة ✉️</h3>
-    <form id="contactForm" style="margin-top: 15px;">
-        <input type="text" id="name" placeholder="اسمك" required style="width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px;">
-            <input type="text" id="phone" placeholder="رقم جوالك او ايميلك" required style="width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px;">
-                <textarea id="message" placeholder="اكتب رسالتك هنا..." required rows="4" style="width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px;"></textarea>
-                    <button type="submit" style="width: 100%; background: #22c55e; color: white; border: none; padding: 13px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer;">ارسل الرسالة</button>
-                        <p id="formResult" style="margin-top: 10px; text-align: center;"></p>
-                          </form>
+  <p id="messageLoginPrompt">سجّل الدخول أو أنشئ حساباً لتتمكن من إرسال رسالة.</p>
+  <form id="contactForm" style="margin-top: 15px;" hidden>
+    <input type="text" id="phone" placeholder="رقم جوالك أو وسيلة للتواصل" autocomplete="tel" required>
+    <textarea id="message" placeholder="اكتب رسالتك هنا..." required rows="4"></textarea>
+    <button type="submit">ارسل الرسالة</button>
+    <p id="formResult" class="auth-message" role="status" aria-live="polite"></p>
+  </form>
 </section>
 
 <footer>
@@ -237,40 +305,125 @@
   height: 25px;
 }
 </style>
-                                                                                            <!-- Supabase -->
-                                                                                            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-                                                                                            <script>
-                                                                                              const SUPABASE_URL = 'https://xijprxvevvdzesvuxgov.supabase.co';
-                                                                                                const SUPABASE_KEY = 'sb_publishable_i3HhSdFot2Ud-farNZRrxg_FAxRp3a7';
-                                                                                                  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-                                                                                                  
-                                                                                        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-                                                                                        <script>
-                                                                                          const SUPABASE_URL = 'https://xijprxvevvdzesvuxgov.supabase.co';
-                                                                                            const SUPABASE_KEY = 'sb_publishable_i3HhSdFot2Ud-farNZRrxg_FAxRp3a7';
-                                                                                              const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://xijprxvevvdzesvuxgov.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_i3HhSdFot2Ud-farNZRrxg_FAxRp3a7';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-                                                                                                const form = document.getElementById('contactForm');
-                                                                                                  form.addEventListener('submit', async (e) => {
-                                                                                                      e.preventDefault();
-                                                                                                          const name = document.getElementById('name').value;
-                                                                                                              const phone = document.getElementById('phone').value;
-                                                                                                                  const message = document.getElementById('message').value;
-                                                                                                                      const result = document.getElementById('formResult');
+  const loginForm = document.getElementById('loginForm');
+  const signupForm = document.getElementById('signupForm');
+  const loginTab = document.getElementById('loginTab');
+  const signupTab = document.getElementById('signupTab');
+  const authResult = document.getElementById('authResult');
+  const contactForm = document.getElementById('contactForm');
+  const formResult = document.getElementById('formResult');
+  const accountGreeting = document.getElementById('accountGreeting');
+  const signOutButton = document.getElementById('signOutButton');
+  const messageLoginPrompt = document.getElementById('messageLoginPrompt');
+  let currentUser = null;
 
-                                                                                                                          result.textContent = 'جاري الارسال...';
+  function setAuthTab(tab) {
+    const showSignup = tab === 'signup';
+    signupForm.hidden = !showSignup;
+    loginForm.hidden = showSignup;
+    signupTab.setAttribute('aria-selected', String(showSignup));
+    loginTab.setAttribute('aria-selected', String(!showSignup));
+    authResult.textContent = '';
+  }
 
-                                                                                                                              const { error } = await supabaseClient
-                                                                                                                                    .from('messages')
-                                                                                                                                          .insert([{ name, phone, message }]);
+  function updateAccount(user) {
+    currentUser = user;
+    const name = user?.user_metadata?.full_name || user?.email?.split('@')[0];
+    accountGreeting.innerHTML = user
+      ? `أهلاً <span class="account-name"></span>، أنت مسجل الدخول`
+      : 'أنت تتصفح كزائر';
+    if (user) accountGreeting.querySelector('.account-name').textContent = name;
+    signOutButton.hidden = !user;
+    loginForm.hidden = Boolean(user);
+    signupForm.hidden = Boolean(user);
+    loginTab.closest('.auth-tabs').hidden = Boolean(user);
+    authResult.textContent = user ? 'تم تسجيل الدخول بنجاح.' : '';
+    contactForm.hidden = !user;
+    messageLoginPrompt.hidden = Boolean(user);
+  }
 
-                                                                                                                                              if (error) {
-                                                                                                                                                    result.textContent = 'فيه خطأ: ' + error.message;
-                                                                                                                                                        } else {
-                                                                                                                                                              result.textContent = 'تم ارسال رسالتك بنجاح! ✅';
-                                                                                                                                                                    form.reset();
-                                                                                                                                                                        }
-                                                                                                                                                                          });
-                                                                                                                                                                          </script>
-                                                                                        </script>-->                                                                                                        </body>
+  loginTab.addEventListener('click', () => setAuthTab('login'));
+  signupTab.addEventListener('click', () => setAuthTab('signup'));
+
+  loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    authResult.textContent = 'جاري تسجيل الدخول...';
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: document.getElementById('loginEmail').value.trim(),
+      password: document.getElementById('loginPassword').value
+    });
+    authResult.textContent = error ? `تعذر تسجيل الدخول: ${error.message}` : 'تم تسجيل الدخول بنجاح.';
+  });
+
+  signupForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    authResult.textContent = 'جاري إنشاء الحساب...';
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: document.getElementById('signupEmail').value.trim(),
+      password: document.getElementById('signupPassword').value,
+      options: {
+        data: { full_name: document.getElementById('signupName').value.trim() }
+      }
+    });
+    if (error) {
+      authResult.textContent = `تعذر إنشاء الحساب: ${error.message}`;
+    } else if (!data.session) {
+      authResult.textContent = 'تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده ثم سجّل الدخول.';
+    } else {
+      authResult.textContent = 'تم إنشاء الحساب وتسجيل الدخول بنجاح.';
+    }
+  });
+
+  signOutButton.addEventListener('click', async () => {
+    const { error } = await supabaseClient.auth.signOut();
+    authResult.textContent = error ? `تعذر تسجيل الخروج: ${error.message}` : 'تم تسجيل الخروج.';
+  });
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    updateAccount(session?.user ?? null);
+  });
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!currentUser) {
+      formResult.textContent = 'يجب تسجيل الدخول قبل إرسال الرسالة.';
+      return;
+    }
+
+    formResult.textContent = 'جاري الإرسال...';
+    const name = currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || 'مستخدم';
+    const { error } = await supabaseClient
+      .from('messages')
+      .insert([{
+        name,
+        phone: document.getElementById('phone').value.trim(),
+        message: document.getElementById('message').value.trim()
+      }]);
+
+    if (error) {
+      formResult.textContent = `تعذر إرسال الرسالة: ${error.message}`;
+    } else {
+      formResult.textContent = 'تم إرسال رسالتك بنجاح! ✅';
+      contactForm.reset();
+    }
+  });
+
+  async function restoreSession() {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) {
+      authResult.textContent = `تعذر استعادة الجلسة: ${error.message}`;
+      return;
+    }
+    updateAccount(data.session?.user ?? null);
+  }
+
+  restoreSession();
+</script>
+</body>
 </html>
